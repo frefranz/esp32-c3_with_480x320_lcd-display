@@ -2,7 +2,7 @@
 # Pipecleaner Code: checks whether the display is functional and can show a textstring
 
 # Details:  Display with ILI9488 controller device in landscape format,
-"Hello World!" to appear in white on black backgrounf.
+"Hello World!" to appear in white on black background.
 
 # Hardware:
 ESP32-C3 Super-Mini:
@@ -13,8 +13,8 @@ https://www.amazon.de/Display-ILI9488-Treiber-IC-Aufl%C3%B6sung-Kompatibel/dp/B0
 
 # Display Wiring
 
-Die GPIO-Nummern beziehen sich auf die Beschriftung des ESP32-C3 Super Mini.
-Vor dem Verdrahten USB und alle anderen Stromquellen trennen.
+GPIO numbers refer to the labels on the ESP32-C3 Super Mini.
+Disconnect USB and all other power sources before wiring.
 
 Display J2          ESP32-C3 Super Mini
 VCC                 3V3
@@ -24,22 +24,22 @@ RESET               GPIO 1
 D/C                 GPIO 3
 SDI (MOSI)          GPIO 6
 SCK                 GPIO 4
-LED                 3V3 ueber einen 220-Ohm-Widerstand
-T_CS                3V3 (Touch deaktiviert)
+LED                 3V3 through a 220-ohm resistor
+T_CS                3V3 (touch disabled)
 
-SDO (MISO), T_IRQ, T_OUT, T_DIN und T_CLK bleiben unverbunden.
-Die vier SD-Karten-Anschluesse bleiben unverbunden; keine SD-Karte einstecken.
-Nur 3,3-V-Logik verwenden, keine Display-Signalleitung mit 5 V verbinden.
+Leave SDO (MISO), T_IRQ, T_OUT, T_DIN and T_CLK unconnected.
+Leave the four SD card connections unconnected; do not insert an SD card.
+Use only 3.3-V logic; do not connect any display signal line to 5 V.
 
-Die Verdrahtung von VCC und LED orientiert sich an einer Anleitung fuer
+The VCC and LED wiring follows a guide for the
 KMRTM35018-SPI: https://www.schematik.io/projects/bascula-pantalla-roja-esp32-jagp
-Die Skizze enthaelt keine Spannungs- oder Stromangaben. Bitte vor dem Anschluss
-anhand der Herstellerangaben pruefen, ob diese Versorgung fuer das konkrete
-Modul und dessen LED-Anschluss gilt. Der Widerstand kann die Helligkeit senken.
-Der 3V3-Regler muss den benoetigten Displaystrom liefern koennen.
+The sketch does not specify voltage or current. Before connecting the display,
+check the manufacturer's specifications to ensure this supply is suitable for
+the particular module and its LED connection. The resistor may reduce brightness.
+The 3V3 regulator must be able to supply the current required by the display.
 
-Mit PlatformIO bauen und hochladen. Bei einem Initialisierungsfehler bricht das
-Programm ab und der ESP32 startet neu.
-Eine erfolgreiche Initialisierung bestaetigt nicht die physische Verbindung:
-Bei weissem Bildschirm insbesondere CS, D/C, RESET und die Versorgung pruefen.
+Build and upload with PlatformIO. If initialization fails, the program aborts
+and the ESP32 restarts.
+Successful initialization does not confirm the physical connection:
+if the screen is white, check CS, D/C, RESET and the power supply.
 
